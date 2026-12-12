@@ -1,0 +1,186 @@
+@import "tailwindcss";
+@import "@fontsource/opendyslexic/400.css";
+@import "@fontsource/opendyslexic/700.css";
+
+@theme {
+  --color-ink: #24233a;
+  --color-slate: #5b596f;
+  --color-paper: #f8f7fc;
+  --color-surface: #ffffff;
+  --color-line: #e3e0f0;
+  --color-control: #817e99;
+  --color-iris: #8b7cf6;
+  --color-deep: #5442c0;
+  --color-on-deep: #ffffff;
+  --color-wash: #eeebfd;
+  --color-mint: #a8dcc5;
+  --color-mint-wash: #e6f5ee;
+  --color-peach: #f2b8a0;
+  --color-peach-wash: #fdeee8;
+  --color-cream: #fbf3e2;
+  --radius-card: 1.25rem;
+  --radius-field: 0.75rem;
+  --shadow-soft: 0 1px 2px rgb(36 35 58 / 0.06), 0 8px 24px -16px rgb(36 35 58 / 0.25);
+}
+
+@theme inline {
+  --font-sans: var(--font-lexend), system-ui, sans-serif;
+  --font-reading: var(--font-atkinson), Arial, sans-serif;
+}
+
+:root {
+  --read-font: var(--font-atkinson), Arial, sans-serif;
+  --read-size: 1.125rem;
+  --read-line: 1.7;
+  --read-letter: 0.01em;
+  --read-word: 0.04em;
+  --read-para: 1.1em;
+  --read-bg: var(--color-surface);
+}
+
+html[data-warm="true"] {
+  --color-paper: #f6ecd6;
+  --color-surface: #fbf3e2;
+  --color-line: #e4d6b6;
+  --color-wash: #f0e6d8;
+}
+
+/* Every token is redefined so no pair can fall below AA in this theme. */
+html[data-contrast="true"] {
+  --color-ink: #000000;
+  --color-slate: #1c1c1c;
+  --color-paper: #ffffff;
+  --color-surface: #ffffff;
+  --color-line: #000000;
+  --color-control: #000000;
+  --color-iris: #2a1a8f;
+  --color-deep: #1f0f80;
+  --color-wash: #ffffff;
+  --color-mint-wash: #ffffff;
+  --color-peach-wash: #ffffff;
+}
+
+html {
+  font-size: 100%;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-deep);
+  outline-offset: 2px;
+}
+
+.reading {
+  font-family: var(--read-font);
+  font-size: var(--read-size);
+  line-height: var(--read-line);
+  letter-spacing: var(--read-letter);
+  word-spacing: var(--read-word);
+  background: var(--read-bg);
+  max-width: 70ch;
+}
+
+.reading p,
+.reading ul,
+.reading dl {
+  margin-block: 0 var(--read-para);
+}
+
+.reading h3 {
+  font-size: 1.2em;
+  font-weight: 700;
+  margin-block: 0.4em 0.6em;
+}
+
+.reading ul {
+  list-style: disc;
+  padding-left: 1.3em;
+}
+
+.reading mark {
+  background: var(--color-wash);
+  color: inherit;
+  font-weight: 700;
+  border-bottom: 2px solid var(--color-iris);
+}
+
+.speaking {
+  background: var(--color-cream);
+  outline: 2px solid var(--color-deep);
+  border-radius: 0.25rem;
+  color: #24233a;
+}
+
+.speaking-word {
+  text-decoration: underline 3px;
+  text-underline-offset: 4px;
+}
+
+.flip {
+  perspective: 1200px;
+}
+.flip-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 320ms ease-out;
+}
+.flip-inner > * {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+.flip[data-flipped="true"] .flip-inner {
+  transform: rotateY(180deg);
+}
+
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The native empty progress track renders dark grey, which reads as already full. */
+progress {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--color-wash);
+}
+progress::-webkit-progress-bar {
+  background: var(--color-wash);
+}
+progress::-webkit-progress-value {
+  background: var(--color-deep);
+}
+progress::-moz-progress-bar {
+  background: var(--color-deep);
+}
