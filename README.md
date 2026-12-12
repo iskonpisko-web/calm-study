@@ -2,6 +2,8 @@
 
 **Study at your pace. Learn without pressure.**
 
+**Live demo:** https://calm-study-three.vercel.app (no API key, so it runs in demo mode)
+
 A study app for students with dyslexia, ADHD, English as a second language, exam stress or trouble getting organised. One loop: upload → adapt → learn → quiz → check in → adjust.
 
 Unlike traditional study tools, Calm Study adapts both what students learn and how they learn, based on their accessibility needs and current study state.
